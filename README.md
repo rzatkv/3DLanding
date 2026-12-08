@@ -1,19 +1,27 @@
-# سه‌بعدی — 3D Landing
+# رضا کریمی — رزومهٔ تعاملی
 
-یک لندینگ‌پیج سه‌بعدی فارسی با **Next.js**، **React Three Fiber (Three.js)** و بک‌اند **Node.js / Express**.
+رزومه و پورتفولیوی فارسی رضا کریمی (برنامه‌نویس فول‌استک و بنیان‌گذار AlchemyVPS) روی یک صفحهٔ **Next.js** با صحنهٔ سه‌بعدی **React Three Fiber**.
 
-## ✨ ویژگی‌ها
+**دموی آنلاین:** https://rzatkv.github.io/3DLanding/
 
-- صحنهٔ سه‌بعدی تعاملی (کریستال نئون، ستاره‌ها و ذرات درخشان) با واکنش به حرکت ماوس
-- چیدمان کامل فارسی و راست‌به‌چپ (RTL) با فونت وزیرمتن
-- طراحی واکنش‌گرا برای موبایل، تبلت و دسکتاپ
-- بک‌اند Express با API سلامت، امکانات و فرم تماس
-- فرم تماس متصل به بک‌اند با اعتبارسنجی سمت سرور
+## بخش‌ها
 
-## 🚀 اجرا
+- هیرو با معرفی کوتاه و صحنهٔ WebGL
+- پروژه‌های انتخاب‌شده: LicenseManagerPro، AutoDS، AutoDS-WHMCS، شاهرکار، TelegramKit، SimPart و PopUpJSClient
+- مهارت‌ها بر اساس نوع کار، نه درصد
+- تجربهٔ کاری
+- راه‌های تماس و فرم پیام
+
+## ویژگی‌ها
+
+- چیدمان کامل فارسی و راست‌به‌چپ (RTL) با فونت‌های Vazirmatn و IBM Plex Sans Arabic
+- طراحی واکنش‌گرا و دسترس‌پذیر؛ پشتیبانی از `prefers-reduced-motion`
+- صحنهٔ سه‌بعدی با رندر بلادرنگ و بازگشت به حالت ایستا برای کاربرانی که حرکت کم می‌خواهند
+- فرم تماس با اعتبارسنجی، و حالت نمایشی استاتیک برای GitHub Pages
+
+## اجرا
 
 ```bash
-# نصب وابستگی‌ها
 npm install
 
 # اجرای هم‌زمان فرانت‌اند و بک‌اند
@@ -27,7 +35,15 @@ npm run dev      # فرانت‌اند: http://localhost:3000
 npm run server   # بک‌اند:    http://localhost:4000
 ```
 
-## 🔌 API
+## بیلد استاتیک برای GitHub Pages
+
+```bash
+GITHUB_PAGES=true NEXT_PUBLIC_DEMO=true npm run build
+```
+
+خروجی در `out/` ساخته می‌شود؛ `basePath` روی `/3DLanding` تنظیم می‌شود و فرم در حالت نمایشی، پیام را فقط تأیید می‌کند.
+
+## API
 
 | متد | مسیر | توضیح |
 | --- | --- | --- |
@@ -36,37 +52,9 @@ npm run server   # بک‌اند:    http://localhost:4000
 | POST | `/api/contact` | ثبت پیام تماس |
 | GET | `/api/contact` | تعداد پیام‌های ثبت‌شده |
 
-نمونهٔ درخواست:
+## تماس
 
-```bash
-curl -X POST http://localhost:4000/api/contact \
-  -H "Content-Type: application/json" \
-  -d '{"name":"رضا","email":"reza@example.com","message":"سلام"}'
-```
-
-## ⚙️ تنظیمات
-
-فایل `.env.example` را به `.env.local` کپی کنید و در صورت نیاز آدرس API را تغییر دهید:
-
-```bash
-cp .env.example .env.local
-```
-
-## 🧱 ساختار پروژه
-
-```
-app/                 # App Router (layout، page، استایل‌های سراسری)
-components/          # Landing، صحنهٔ سه‌بعدی و استایل‌ها
-server/index.mjs     # بک‌اند Express
-```
-
-## 📦 ساخت برای پروداکشن
-
-```bash
-npm run build
-npm start
-```
-
----
-
-ساخته‌شده با ❤️ و Three.js
+- ایمیل: rzatkv@icloud.com
+- تلگرام: [@rzatkv](https://t.me/rzatkv)
+- گیت‌هاب: [github.com/rzatkv](https://github.com/rzatkv)
+- سایت: [alchemyvps.com](https://alchemyvps.com)

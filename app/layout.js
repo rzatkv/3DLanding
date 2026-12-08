@@ -15,21 +15,24 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata = {
-  title: "مجسم — استودیوی صحنه‌های سه‌بعدی",
+  title: "رضا کریمی — برنامه‌نویس فول‌استک",
   description:
-    "صحنه‌های سه‌بعدی زنده برای وب؛ رندر بلادرنگ با WebGL، خروجی سبک Next.js و بک‌اند Node.js.",
+    "رضا کریمی — برنامه‌نویس فول‌استک و بنیان‌گذار AlchemyVPS. ساخت سامانه‌های لایسنس، ترافیک سرور و ماژول‌های WHMCS با Python، React و PHP.",
   keywords: [
-    "تجربه سه بعدی",
-    "وب سه بعدی",
+    "رضا کریمی",
+    "برنامه‌نویس فول استک",
+    "Django",
+    "FastAPI",
+    "React",
     "Next.js",
-    "React Three Fiber",
-    "Node.js",
-    "فارسی",
+    "PHP",
+    "WHMCS",
+    "AlchemyVPS",
   ],
   openGraph: {
-    title: "مجسم — استودیوی صحنه‌های سه‌بعدی",
+    title: "رضا کریمی — برنامه‌نویس فول‌استک",
     description:
-      "صحنه‌های سه‌بعدی زنده برای وب؛ رندر بلادرنگ با WebGL، خروجی سبک Next.js و بک‌اند Node.js.",
+      "از API تا رابط فارسی: لایسنس، ترافیک سرور، ماژول‌های WHMCS و محصولات وب.",
     type: "website",
     locale: "fa_IR",
   },

@@ -9,51 +9,132 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO === "true";
 
 const navLinks = [
-  { href: "#capabilities", label: "امکانات" },
-  { href: "#process", label: "روش کار" },
+  { href: "#work", label: "پروژه‌ها" },
+  { href: "#skills", label: "مهارت‌ها" },
+  { href: "#experience", label: "تجربه" },
   { href: "#contact", label: "تماس" },
 ];
 
-const capabilities = [
+const projects = [
   {
-    icon: "scene",
-    title: "صحنه‌های زنده",
-    text: "با WebGL و React Three Fiber؛ هر شیء در مرورگر رندر می‌شود، نه در ویدیو.",
+    title: "LicenseManagerPro",
+    status: "v3.0.16",
+    description:
+      "سامانهٔ مدیریت لایسنس و کلید API برای تیم‌ها؛ احراز هویت دو مرحله‌ای، ورود Google، GitHub و Telegram، محدودسازی تلاش‌های ناموفق و دموی نصب‌شدنی PWA.",
+    stack: "React · FastAPI · Python · JWT",
+    links: [
+      { label: "گیت‌هاب", href: "https://github.com/rzatkv/LicenseManagerPro" },
+      { label: "دمو", href: "https://rzatkv.github.io/LicenseManagerPro/" },
+    ],
   },
   {
-    icon: "rtl",
-    title: "فارسی، از پایه",
-    text: "چیدمان راست‌به‌چپ، تایپوگرافی فارسی و متن واقعی؛ نه ترجمهٔ ماشینی.",
+    title: "AutoDS",
+    status: "v1.0.0",
+    description:
+      "مدیریت و پایش ترافیک سرورهای اختصاصی و همگام‌سازی با WHMCS؛ ۲۲۹ تست Django و ۴۱ تست Vitest، اجرا با Docker.",
+    stack: "Django · DRF · Celery · React · TypeScript · MariaDB · Redis",
+    links: [{ label: "گیت‌هاب", href: "https://github.com/rzatkv/AutoDS" }],
   },
   {
-    icon: "speed",
-    title: "بارگذاری سبک",
-    text: "خروجی استاتیک Next.js با بارگذاری تدریجی صحنه؛ اولین قاب سریع می‌آید.",
+    title: "AutoDS-WHMCS",
+    status: "v1.1.4",
+    description:
+      "تأمین، تعلیق، تمدید و تغییر بستهٔ سرویس ترافیک از داخل WHMCS؛ احراز هویت HMAC-SHA256 و SSO با iframe.",
+    stack: "PHP · WHMCS · REST",
+    links: [{ label: "گیت‌هاب", href: "https://github.com/rzatkv/AutoDS-WHMCS" }],
   },
   {
-    icon: "stack",
-    title: "بک‌اند آماده",
-    text: "فرم تماس و داده‌ها روی یک API سبک Node.js می‌نشینند.",
+    title: "شاهکار (CRA)",
+    status: "سازمانی",
+    description:
+      "اتصال WHMCS به سامانهٔ شاهکار برای ثبت و استعلام سرویس‌های دیتاسنتر، VPS، هاست و CDN؛ امضای EC و ذخیرهٔ رمزنگاری‌شدهٔ کلیدها.",
+    stack: "PHP · WHMCS · OpenSSL",
+    links: [],
+  },
+  {
+    title: "TelegramKit",
+    status: "متن‌باز",
+    description:
+      "فریمورک PHP برای ساخت ربات تلگرام؛ مسیریابی پیام و Callback، State Machine، Middleware، صف، کش و CLI.",
+    stack: "PHP 8.2+ · Composer · PSR-4",
+    links: [{ label: "گیت‌هاب", href: "https://github.com/rzatkv/TiniFramework" }],
+  },
+  {
+    title: "SimPart",
+    status: "در حال توسعه",
+    description:
+      "فروشگاه آنلاین سیم‌کارت و گوشی با پنل خریدار و مدیریت؛ سبد خرید، پیگیری سفارش و ویترین ویدیویی، با بک‌اند Laravel و رابط Vue.",
+    stack: "Vue · Laravel · MySQL",
+    links: [
+      { label: "دمو", href: "https://rzatkv.github.io/SimPart/" },
+      { label: "گیت‌هاب", href: "https://github.com/rzatkv/SimPart" },
+    ],
+  },
+  {
+    title: "PopUpJSClient",
+    status: "متن‌باز",
+    description:
+      "ماژول اعلان‌های WHMCS؛ پاپ‌آپ چندرسانه‌ای، هدف‌گیری گروه کاربری، اولویت، تاریخ انقضا و رابط فارسی.",
+    stack: "PHP · WHMCS · JavaScript",
+    links: [
+      { label: "گیت‌هاب", href: "https://github.com/rzatkv/PopUpJSClient" },
+    ],
   },
 ];
 
-const steps = [
+const skills = [
   {
-    number: "۰۱",
-    title: "گفت‌وگو",
-    text: "هدف، مخاطب و یک اقدام اصلی را روشن می‌کنیم.",
+    icon: "backend",
+    title: "بک‌اند",
+    text: "Python با Django، DRF و FastAPI؛ PHP با Laravel و WHMCS؛ Node.js و Express؛ طراحی REST و OpenAPI، صف با Celery و WebSocket.",
   },
   {
-    number: "۰۲",
-    title: "ساخت",
-    text: "صحنه، تایپوگرافی و فرم را در یک سیستم می‌سازیم.",
+    icon: "frontend",
+    title: "فرانت‌اند",
+    text: "React، Next.js، Vue و TypeScript؛ Tailwind، رابط راست‌به‌چپ و دسترس‌پذیر، PWA و خروجی استاتیک.",
   },
   {
-    number: "۰۳",
-    title: "تحویل",
-    text: "روی موبایل و دسکتاپ تست می‌کنیم و منتشر می‌کنیم.",
+    icon: "data",
+    title: "داده و زیرساخت",
+    text: "PostgreSQL، MariaDB و MySQL، Redis؛ Docker، Nginx و Linux؛ استقرار استاتیک، CI و بکاپ.",
+  },
+  {
+    icon: "product",
+    title: "محصول و یکپارچه‌سازی",
+    text: "Provisioning در WHMCS، SSO، احراز هویت دو مرحله‌ای، امضای HMAC و EC، و اتوماسیون کارهای تکراری.",
   },
 ];
+
+const experience = [
+  {
+    period: "۱۴۰۲ — اکنون",
+    role: "بنیان‌گذار و مدیرعامل",
+    org: "کیمیاگران پدیده مدرن (AlchemyVPS)",
+    points: [
+      "راهبری فنی محصولات شرکت و تصمیم‌گیری دربارهٔ معماری سرویس‌ها.",
+      "طراحی سامانهٔ مدیریت لایسنس و کلید API برای فروش و کنترل دسترسی نرم‌افزار.",
+      "ساخت ماژول‌های WHMCS برای تأمین سرویس، تغییر رمز با ایمیل و اتصال به شاهکار.",
+    ],
+  },
+  {
+    period: "۱۴۰۳ — اکنون",
+    role: "توسعه‌دهندهٔ محصولات مستقل",
+    org: "پروژه‌های متن‌باز و سفارشی",
+    points: [
+      "TelegramKit؛ فریمورک PHP برای ربات تلگرام با Router، State، Middleware و صف.",
+      "AutoDS؛ پلتفرم پایش ترافیک سرورهای اختصاصی با Django، React و Docker.",
+      "PopupJSClient و PasswordChangeByEmail؛ ماژول‌های WHMCS با رابط فارسی.",
+    ],
+  },
+];
+
+const faDigits = "۰۱۲۳۴۵۶۷۸۹";
+
+function faNumber(value) {
+  return String(value)
+    .replace(/\d/g, (digit) => faDigits[digit])
+    .padStart(2, "۰");
+}
 
 const apiLabels = {
   checking: "در حال بررسی API",
@@ -64,33 +145,32 @@ const apiLabels = {
 
 function Icon({ name }) {
   const shapes = {
-    scene: (
+    backend: (
       <>
-        <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" />
-        <path d="M4 7.5 12 12l8-4.5" />
-        <path d="M12 12v9" />
+        <rect x="3.5" y="4" width="17" height="6" rx="1.5" />
+        <rect x="3.5" y="14" width="17" height="6" rx="1.5" />
+        <path d="M7.5 7h.01M7.5 17h.01M12 7h5M12 17h5" />
       </>
     ),
-    rtl: (
+    frontend: (
       <>
-        <path d="M4 7h11" />
-        <path d="M4 12h8" />
-        <path d="M4 17h11" />
-        <path d="M19 5v14" />
+        <rect x="3.5" y="4" width="17" height="16" rx="2" />
+        <path d="M3.5 9h17" />
+        <path d="M7 6.5h.01M10 6.5h.01" />
       </>
     ),
-    speed: (
+    data: (
       <>
-        <path d="M12 21a9 9 0 1 1 9-9" />
-        <path d="M12 12l4-4" />
-        <path d="M3 12h2" />
+        <ellipse cx="12" cy="6" rx="7" ry="2.5" />
+        <path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6" />
+        <path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" />
       </>
     ),
-    stack: (
+    product: (
       <>
-        <rect x="4" y="4" width="16" height="6" rx="1.5" />
-        <rect x="4" y="14" width="16" height="6" rx="1.5" />
-        <path d="M8 7h.01M8 17h.01" />
+        <path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
+        <path d="m6.5 6.5 2.5 2.5M15 15l2.5 2.5M17.5 6.5 15 9M9 15l-2.5 2.5" />
+        <circle cx="12" cy="12" r="3" />
       </>
     ),
   };
@@ -132,6 +212,26 @@ function Arrow({ className }) {
   );
 }
 
+function ArrowUpRight({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      width="15"
+      height="15"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </svg>
+  );
+}
+
 function WordReveal({ text }) {
   const ref = useRef(null);
   const reduced = usePrefersReducedMotion();
@@ -155,7 +255,10 @@ function WordReveal({ text }) {
       const start = viewport * 0.9;
       const span = Math.max(viewport * 0.5, rect.height);
       const next = (start - rect.top) / span;
-      setProgress(Math.min(1, Math.max(0, next)));
+      const clamped = Math.min(1, Math.max(0, next));
+      setProgress((previous) =>
+        Math.abs(previous - clamped) < 0.005 ? previous : clamped,
+      );
     };
 
     const onScroll = () => {
@@ -319,10 +422,10 @@ export default function Landing() {
 
       <header className={styles.nav}>
         <div className={`${styles.wrap} ${styles.navInner}`}>
-          <a href="#top" className={styles.brand} aria-label="مجسم، بالای صفحه">
+          <a href="#top" className={styles.brand} aria-label="رضا کریمی، بالای صفحه">
             <span className={styles.mark} aria-hidden="true" />
-            <span className={styles.brandName}>مجسم</span>
-            <span className={styles.brandTag}>استودیو</span>
+            <span className={styles.brandName}>رضا کریمی</span>
+            <span className={styles.brandTag}>رزومه</span>
           </a>
 
           <nav className={styles.navLinks} aria-label="ناوبری اصلی">
@@ -335,7 +438,7 @@ export default function Landing() {
 
           <div className={styles.navActions}>
             <a href="#contact" className={styles.navCta}>
-              شروع پروژه
+              تماس
             </a>
             <button
               type="button"
@@ -352,7 +455,11 @@ export default function Landing() {
         </div>
 
         {menuOpen && (
-          <div id="mobile-menu" className={styles.mobileMenu}>
+          <nav
+            id="mobile-menu"
+            className={styles.mobileMenu}
+            aria-label="ناوبری موبایل"
+          >
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -368,9 +475,9 @@ export default function Landing() {
               className={styles.mobileCta}
               onClick={() => setMenuOpen(false)}
             >
-              شروع پروژه
+              تماس
             </a>
-          </div>
+          </nav>
         )}
       </header>
 
@@ -378,32 +485,39 @@ export default function Landing() {
         <section id="top" className={styles.hero}>
           <div className={`${styles.wrap} ${styles.heroGrid}`}>
             <div className={styles.heroText}>
-              <h1 className={styles.h1}>
-                صحنه‌های سه‌بعدی
-                <br />
-                <span className={styles.h1Second}>برای وب.</span>
-              </h1>
+              <h1 className={styles.h1}>رضا کریمی</h1>
+
+              <p className={styles.role}>
+                برنامه‌نویس فول‌استک و بنیان‌گذار AlchemyVPS
+              </p>
 
               <p className={styles.lead}>
-                صحنه‌هایی که در مرورگر زنده‌اند، با حرکت مخاطب جواب می‌دهند و
-                روی موبایل روان اجرا می‌شوند.
+                از پنل مدیریت لایسنس تا ماژول‌های WHMCS و پورتال ترافیک سرور؛
+                محصول را از API تا رابط فارسی می‌سازم.
               </p>
 
               <div className={styles.actions}>
-                <a href="#contact" className={styles.btnPrimary}>
-                  شروع پروژه
+                <a href="#work" className={styles.btnPrimary}>
+                  دیدن پروژه‌ها
                   <Arrow className={styles.btnArrow} />
                 </a>
-                <a href="#capabilities" className={styles.linkArrow}>
-                  دیدن امکانات
-                  <Arrow className={styles.linkArrowIcon} />
+                <a
+                  href="https://github.com/rzatkv"
+                  className={styles.linkArrow}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  گیت‌هاب
+                  <ArrowUpRight className={styles.linkArrowIcon} />
                 </a>
               </div>
 
               <p className={styles.stackLine}>
-                <span>React Three Fiber</span>
+                <span>Python</span>
+                <span>Django</span>
+                <span>React</span>
                 <span>Next.js</span>
-                <span>Node.js</span>
+                <span>WHMCS</span>
               </p>
             </div>
 
@@ -425,44 +539,115 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="manifesto" className={`${styles.section} ${styles.manifesto}`}>
+        <section id="about" className={`${styles.section} ${styles.manifesto}`}>
           <div className={styles.wrap}>
-            <WordReveal text="این صفحه ویدیو نیست. هر چیزی که می‌بینی همان لحظه در مرورگر رندر می‌شود؛ با حرکت نشانگر می‌چرخد و روی موبایل هم روان می‌ماند." />
+            <h2 className={styles.srOnly}>درباره</h2>
+
+            <WordReveal text="سامانه‌هایی می‌سازم که پشت پنل‌ها کار می‌کنند: لایسنس، ترافیک، پرداخت و اتوماسیون. برای من رابط فارسی و راست‌به‌چپ بخشی از محصول است، نه لایه‌ای که آخر کار اضافه شود." />
 
             <div className={styles.manifestoFoot}>
               <p className={styles.note}>
-                هر چیزی که می‌بینی با کد رندر می‌شود: نور، جنس، حرکت و سایه.
+                این صفحه هم با Next.js و React Three Fiber رندر می‌شود؛{" "}
+                <a
+                  href="https://github.com/rzatkv/3DLanding"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  کدش در گیت‌هاب است
+                </a>
+                .
               </p>
 
               <ul className={styles.factList}>
                 <li>
                   <span className={styles.factBullet} aria-hidden="true" />
-                  بدون ویدیو، رندر بلادرنگ
+                  ۸ مخزن عمومی در گیت‌هاب
                 </li>
                 <li>
                   <span className={styles.factBullet} aria-hidden="true" />
-                  بدون تصویر سنگین، بارگذاری تدریجی
+                  ۷ پروژهٔ انتخاب‌شده در این صفحه
                 </li>
                 <li>
                   <span className={styles.factBullet} aria-hidden="true" />
-                  بدون ترجمه، فارسی از خط اول
+                  از API و پایگاه داده تا رابط فارسی
                 </li>
               </ul>
             </div>
           </div>
         </section>
 
-        <section id="capabilities" className={styles.section}>
+        <section id="work" className={styles.section}>
           <div className={styles.wrap}>
             <div className={styles.sectionHead}>
-              <h2 className={styles.h2}>چه می‌سازیم</h2>
+              <h2 className={styles.h2}>پروژه‌های انتخاب‌شده</h2>
               <p className={styles.sectionSub}>
-                یک سیستم واحد برای صحنه، متن و فرم؛ نه چند افکت پراکنده.
+                هفت محصول و ماژول که طراحی، پیاده‌سازی و نگهداری‌شان کار من
+                بوده است.
+              </p>
+            </div>
+
+            <div className={styles.projects}>
+              {projects.map((project, index) => (
+                <article key={project.title} className={styles.project}>
+                  <div className={styles.projectMeta}>
+                    <span className={styles.projectIndex}>
+                      {faNumber(index + 1)}
+                    </span>
+                    <span className={styles.projectStatus}>
+                      {project.status}
+                    </span>
+                  </div>
+
+                  <div className={styles.projectBody}>
+                    <h3 className={styles.projectTitle}>
+                      {project.links.length > 0 ? (
+                        <a
+                          href={project.links[0].href}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                        >
+                          {project.title}
+                        </a>
+                      ) : (
+                        project.title
+                      )}
+                    </h3>
+                    <p className={styles.projectDesc}>{project.description}</p>
+                    <p className={styles.projectStack}>{project.stack}</p>
+                  </div>
+
+                  <div className={styles.projectLinks}>
+                    {project.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        className={styles.projectLink}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                      >
+                        {link.label}
+                        <ArrowUpRight />
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" className={styles.section}>
+          <div className={styles.wrap}>
+            <div className={styles.sectionHead}>
+              <h2 className={styles.h2}>مهارت‌ها</h2>
+              <p className={styles.sectionSub}>
+                ابزارها را بر اساس کاری که با آن‌ها می‌کنم دسته‌بندی کرده‌ام،
+                نه درصد مهارت.
               </p>
             </div>
 
             <div className={styles.rows}>
-              {capabilities.map((item) => (
+              {skills.map((item) => (
                 <article key={item.title} className={styles.row}>
                   <span className={styles.rowIcon}>
                     <Icon name={item.icon} />
@@ -475,21 +660,33 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="process" className={styles.section}>
+        <section id="experience" className={styles.section}>
           <div className={styles.wrap}>
             <div className={styles.sectionHead}>
-              <h2 className={styles.h2}>روش کار</h2>
+              <h2 className={styles.h2}>تجربه</h2>
               <p className={styles.sectionSub}>
-                سه مرحله، از اولین گفت‌وگو تا انتشار.
+                از راهبری فنی شرکت تا محصولاتی که مستقل طراحی و منتشر کرده‌ام.
               </p>
             </div>
 
-            <div className={styles.processGrid}>
-              {steps.map((step) => (
-                <article key={step.number} className={styles.step}>
-                  <span className={styles.stepNumber}>{step.number}</span>
-                  <h3 className={styles.stepTitle}>{step.title}</h3>
-                  <p className={styles.stepText}>{step.text}</p>
+            <div className={styles.expGrid}>
+              {experience.map((item) => (
+                <article key={item.role} className={styles.expCard}>
+                  <span className={styles.expPeriod}>{item.period}</span>
+                  <h3 className={styles.expRole}>{item.role}</h3>
+                  <p className={styles.expOrg}>{item.org}</p>
+
+                  <ul className={styles.expList}>
+                    {item.points.map((point) => (
+                      <li key={point}>
+                        <span
+                          className={styles.factBullet}
+                          aria-hidden="true"
+                        />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
                 </article>
               ))}
             </div>
@@ -500,24 +697,56 @@ export default function Landing() {
           <div className={styles.wrap}>
             <div className={styles.contactGrid}>
               <div className={styles.contactIntro}>
-                <h2 className={styles.h2}>پروژه‌ات را بگو</h2>
+                <h2 className={styles.h2}>برای همکاری بنویس</h2>
                 <p className={styles.contactLead}>
-                  فرم را پر کن؛ پیام مستقیم به بک‌اند Node.js می‌رسد. اگر نسخهٔ
-                  نمایشی باشد، فقط تأیید می‌شود و چیزی ارسال نمی‌شود.
+                  اگر تیمت به کسی نیاز دارد که از API تا رابط را ببندد، فرم را
+                  پر کن. پیام مستقیم به بک‌اند Node.js می‌رسد؛ در نسخهٔ نمایشی
+                  فقط تأیید می‌شود و چیزی ارسال نمی‌شود.
                 </p>
 
                 <ul className={styles.contactList}>
                   <li>
                     <span className={styles.factBullet} aria-hidden="true" />
-                    پاسخ در کمتر از ۲۴ ساعت
+                    <a href="mailto:rzatkv@icloud.com" dir="ltr">
+                      rzatkv@icloud.com
+                    </a>
                   </li>
                   <li>
                     <span className={styles.factBullet} aria-hidden="true" />
-                    تهران، ایران
+                    <a
+                      href="https://t.me/rzatkv"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      dir="ltr"
+                    >
+                      @rzatkv
+                    </a>
                   </li>
                   <li>
                     <span className={styles.factBullet} aria-hidden="true" />
-                    همکاری از راه دور
+                    <a
+                      href="https://github.com/rzatkv"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      dir="ltr"
+                    >
+                      github.com/rzatkv
+                    </a>
+                  </li>
+                  <li>
+                    <span className={styles.factBullet} aria-hidden="true" />
+                    <a
+                      href="https://alchemyvps.com"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      dir="ltr"
+                    >
+                      alchemyvps.com
+                    </a>
+                  </li>
+                  <li>
+                    <span className={styles.factBullet} aria-hidden="true" />
+                    دورکاری — بدون محدودیت شهر
                   </li>
                 </ul>
 
@@ -576,7 +805,7 @@ export default function Landing() {
                     id="message"
                     name="message"
                     rows={4}
-                    placeholder="دربارهٔ پروژه‌ات بنویس…"
+                    placeholder="دربارهٔ نقش یا پروژه‌ات بنویس…"
                     value={form.message}
                     onChange={handleChange}
                     aria-invalid={errors.message ? "true" : undefined}
@@ -625,7 +854,7 @@ export default function Landing() {
 
       <footer className={styles.footer}>
         <div className={`${styles.wrap} ${styles.footerInner}`}>
-          <span className={styles.footerBrand}>مجسم</span>
+          <span className={styles.footerBrand}>رضا کریمی</span>
           <span>© ۱۴۰۵</span>
           {DEMO_MODE && (
             <span className={styles.demoTag}>نسخهٔ نمایشی استاتیک</span>

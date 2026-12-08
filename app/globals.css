@@ -12,7 +12,7 @@
   --font-body-stack: var(--font-body), "Segoe UI", system-ui, sans-serif;
   --font-display-stack: var(--font-display), "Segoe UI", system-ui, sans-serif;
   --gutter: 40px;
-  --nav-h: 76px;
+  --nav-h: 72px;
   --radius: 8px;
   --radius-lg: 14px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -27,6 +27,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-h);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -44,6 +46,13 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Touch surfaces get their own feedback, not Chrome's blue flash. */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 button,

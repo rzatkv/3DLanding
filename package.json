@@ -2,7 +2,7 @@
   "name": "3d-landing",
   "version": "0.1.0",
   "private": true,
-  "description": "لندینگ‌پیج سه‌بعدی فارسی با Next.js و بک‌اند Node.js",
+  "description": "رزومه و پورتفولیوی تعاملی رضا کریمی با Next.js و صحنهٔ سه‌بعدی",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
