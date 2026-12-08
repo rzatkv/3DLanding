@@ -649,6 +649,10 @@
   color: #fca5a5;
 }
 
+.apiDemo {
+  color: #67e8f9;
+}
+
 /* ---------- Animations ---------- */
 @keyframes fadeUp {
   from {

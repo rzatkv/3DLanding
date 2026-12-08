@@ -5,6 +5,7 @@ import Scene from "./Scene";
 import styles from "./Landing.module.css";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO === "true";
 
 const features = [
   {
@@ -73,6 +74,11 @@ export default function Landing() {
   useEffect(() => {
     setMounted(true);
 
+    if (DEMO_MODE) {
+      setApiState("demo");
+      return;
+    }
+
     const controller = new AbortController();
 
     fetch(`${API_BASE}/api/health`, { signal: controller.signal })
@@ -89,6 +95,17 @@ export default function Landing() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+
+    if (DEMO_MODE) {
+      setStatus({
+        type: "success",
+        message:
+          "این نسخهٔ نمایشی است و پیام واقعاً ارسال نشد. برای تست کامل، پروژه را لوکال همراه با بک‌اند اجرا کنید.",
+      });
+      setForm({ name: "", email: "", message: "" });
+      return;
+    }
+
     setStatus({ type: "loading", message: "در حال ارسال..." });
 
     try {
@@ -121,7 +138,15 @@ export default function Landing() {
     checking: "در حال بررسی API",
     online: "API متصل است",
     offline: "API در دسترس نیست",
+    demo: "نسخهٔ نمایشی (استاتیک)",
   }[apiState];
+
+  const apiBadgeClass =
+    apiState === "online"
+      ? styles.apiOnline
+      : apiState === "demo"
+        ? styles.apiDemo
+        : styles.apiOffline;
 
   return (
     <div className={styles.page}>
@@ -354,11 +379,7 @@ export default function Landing() {
             ساخته‌شده با <strong>Next.js</strong>، <strong>Three.js</strong> و{" "}
             <strong>Node.js</strong>
           </p>
-          <span
-            className={`${styles.apiBadge} ${
-              apiState === "online" ? styles.apiOnline : styles.apiOffline
-            }`}
-          >
+          <span className={`${styles.apiBadge} ${apiBadgeClass}`}>
             <span className={styles.apiDot} />
             {apiLabel}
           </span>
