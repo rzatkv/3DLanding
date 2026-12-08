@@ -1,15 +1,21 @@
 :root {
-  --bg: #06030f;
-  --bg-soft: #0b0820;
-  --panel: rgba(22, 17, 52, 0.55);
-  --border: rgba(150, 132, 255, 0.18);
-  --fg: #f5f3ff;
-  --muted: #a9a4cf;
-  --violet: #7c5cff;
-  --cyan: #22d3ee;
-  --pink: #f472b6;
-  --radius: 20px;
-  --font: var(--font-vazirmatn), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --paper: #ecece6;
+  --paper-2: #e3e4db;
+  --ink: #12130f;
+  --ink-soft: #2a2c25;
+  --muted: #5b5e54;
+  --line: rgba(18, 19, 15, 0.16);
+  --line-strong: rgba(18, 19, 15, 0.34);
+  --accent: #ff3b00;
+  --accent-deep: #b02d00;
+  --accent-ink: #12130f;
+  --font-body-stack: var(--font-body), "Segoe UI", system-ui, sans-serif;
+  --font-display-stack: var(--font-display), "Segoe UI", system-ui, sans-serif;
+  --gutter: 40px;
+  --nav-h: 76px;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 * {
@@ -20,13 +26,16 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
 }
 
 body {
   min-height: 100vh;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body-stack);
+  font-size: 16px;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -41,11 +50,31 @@ button,
 input,
 textarea {
   font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
 }
 
 ::selection {
-  background: rgba(124, 92, 255, 0.45);
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Browser surfaces belong to the palette too. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-soft) var(--paper-2);
 }
 
 ::-webkit-scrollbar {
@@ -53,10 +82,23 @@ textarea {
 }
 
 ::-webkit-scrollbar-track {
-  background: #08051a;
+  background: var(--paper-2);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(var(--violet), var(--cyan));
-  border-radius: 10px;
+  background: var(--ink-soft);
+  border-radius: 0;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 20px;
+    --nav-h: 62px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
